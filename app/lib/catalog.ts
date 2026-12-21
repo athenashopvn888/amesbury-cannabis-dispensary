@@ -1,6 +1,6 @@
 import stock from "../data/stock.json";
 
-export type StockVariant = { label: string; count: number; price: number | null };
+export type StockVariant = { label: string; count?: number; price: number | null };
 export type CatalogProduct = {
   sku: string;
   name: string;

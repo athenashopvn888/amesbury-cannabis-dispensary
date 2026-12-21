@@ -22,7 +22,7 @@ export default function MenuBrowser({ products, easy = false, title = "Amesbury 
     <div className={easy ? "easyList" : "productGrid"}>{visible.map((product) => <article className="productCard" key={product.sku} id={slugify(`${product.sku}-${product.name}`)}>
       <div className="productMedia">{product.image ? <Image src={product.image} alt="" fill sizes={easy ? "104px" : "(max-width: 520px) 96px, (max-width: 1100px) 33vw, 25vw"} unoptimized /> : <div className="productPlaceholder" aria-hidden="true">ACD</div>}</div>
       <div className="productBody"><p className="productMeta">{product.category} · SKU {product.sku}</p><h2>{product.name}</h2>{product.thc && <p className="productDetail">THC {product.thc}</p>}
-      {product.kind === "flower" ? <div className="variantRow">{product.variants?.map((variant) => <span key={variant.label}><b>{variant.label}</b>{variant.price != null && <small>{money(variant.price)}</small>}</span>)}</div> : <div className="itemPrice"><strong>{productPrice(product) ?? "Price in store"}</strong><small>{product.count} available</small></div>}
+      {product.kind === "flower" ? <div className="variantRow">{product.variants?.map((variant) => <span key={variant.label}><b>{variant.label}</b>{variant.price != null && <small>{money(variant.price)}</small>}</span>)}</div> : <div className="itemPrice"><strong>{productPrice(product) ?? "Price in store"}</strong></div>}
       <Link href={`/products/${product.sku}`}>View details</Link></div>
     </article>)}</div>
   </section>;
