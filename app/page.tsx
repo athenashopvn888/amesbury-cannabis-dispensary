@@ -2,12 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "./components/JsonLd";
 import SiteChrome from "./components/SiteChrome";
-import { FLOWERS, ITEMS, ITEM_CATEGORIES, slugify } from "./lib/catalog";
+import { ITEM_CATEGORIES, slugify } from "./lib/catalog";
 import { STORE } from "./lib/store";
+
+import { getCatalog } from "./lib/liveCatalog";
+export const dynamic = "force-dynamic";
 
 const faqs = [
   ["Where is Amesbury Cannabis Dispensary?", `The store is at ${STORE.address}, near the Lawrence Avenue West and Black Creek Drive area.`],
-  ["Can I browse the menu online?", `Yes. The menu lists ${FLOWERS.length} flower products and ${ITEMS.length} other products from the latest count, with available package sizes.`],
+  ["Can I browse the menu online?", `Yes. Browse products by category and compare pack sizes and prices.`],
   ["Can I place a delivery order online?", "Yes. Browse the delivery menu and use the secure order chat. A dispatcher confirms availability and delivery eligibility before fulfilment."],
   ["What identification should I bring?", "Cannabis retail is for adults 19+. Bring valid government-issued photo identification."],
   ["How do I confirm today's hours?", "Use the linked Google Maps listing for the most current public hours before travelling."]
@@ -24,7 +27,8 @@ const banners = [
   { href: "/menu/easy", eyebrow: "MOBILE", title: "Easy View", image: "/campaigns/acd-easy-view-2026.png" }
 ];
 
-export default function Home() {
+export default async function Home() {
+  const { FLOWERS, ITEMS } = await getCatalog();
   const schema = { "@context": "https://schema.org", "@graph": [
     { "@type": "WebSite", "@id": `${STORE.origin}/#website`, url: STORE.origin, name: STORE.name },
     { "@type": "Store", "@id": `${STORE.origin}/#store`, name: STORE.name, url: STORE.origin, telephone: STORE.phoneTel, image: `${STORE.origin}/brand/storefront-reference.jpg`, address: { "@type": "PostalAddress", streetAddress: STORE.street, addressLocality: "North York", addressRegion: "ON", postalCode: STORE.postalCode, addressCountry: STORE.country }, hasMap: STORE.maps },

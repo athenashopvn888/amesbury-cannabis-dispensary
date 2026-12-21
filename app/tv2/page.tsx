@@ -1,4 +1,7 @@
+import { getCatalog } from "../lib/liveCatalog";
+export const dynamic = "force-dynamic";
 import TvBoard from "../components/TvBoard";
-import { ITEMS } from "../lib/catalog";
 export const metadata = { title: "Items Menu Board", robots: { index: false, follow: false } };
-export default function Tv2Page() { return <TvBoard products={ITEMS} mode="items" />; }
+export default async function Tv2Page() {
+  const { ITEMS } = await getCatalog();
+  return <TvBoard products={ITEMS} mode="items" />; }

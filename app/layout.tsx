@@ -1,3 +1,4 @@
+import RefreshMenu from "./components/RefreshMenu";
 import type { Metadata } from "next";
 import AgeGate from "./components/AgeGate";
 import "./globals.css";
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><AgeGate />{children}</body></html>;
+  return <html lang="en"><body><AgeGate /><RefreshMenu />{children}</body></html>;
 }
